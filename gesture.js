@@ -131,14 +131,16 @@
   // Lazy-load self-hosted MediaPipe Vision bundle + WASM + float16 hand model (Zero external CDN)
   async function ensureLandmarker() {
     if (handLandmarker) return handLandmarker;
+    const wasmDir = new URL("./assets/mediapipe/wasm", window.location.href).href;
+    const modelUrl = new URL("./assets/mediapipe/hand_landmarker.task", window.location.href).href;
     const mod = await import("./assets/mediapipe/vision_bundle.mjs");
     const { FilesetResolver, HandLandmarker } = mod;
-    const vision = await FilesetResolver.forVisionTasks("./assets/mediapipe/wasm");
+    const vision = await FilesetResolver.forVisionTasks(wasmDir);
 
     try {
       handLandmarker = await HandLandmarker.createFromOptions(vision, {
         baseOptions: {
-          modelAssetPath: "./assets/mediapipe/hand_landmarker.task",
+          modelAssetPath: modelUrl,
           delegate: "GPU",
         },
         runningMode: "VIDEO",
@@ -151,7 +153,7 @@
       // Fallback to CPU delegate if WebGL GPU is unavailable
       handLandmarker = await HandLandmarker.createFromOptions(vision, {
         baseOptions: {
-          modelAssetPath: "./assets/mediapipe/hand_landmarker.task",
+          modelAssetPath: modelUrl,
           delegate: "CPU",
         },
         runningMode: "VIDEO",
@@ -162,6 +164,25 @@
       });
     }
     return handLandmarker;
+  }
+
+  async function acquireCameraStream() {
+    const attempts = [
+      { video: { width: { ideal: 640 }, height: { ideal: 480 } }, audio: false },
+      { video: true, audio: false },
+    ];
+    let lastErr = null;
+    for (const constraints of attempts) {
+      try {
+        return await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (e) {
+        lastErr = e;
+        if (e && (e.name === "NotAllowedError" || e.name === "PermissionDeniedError")) {
+          throw e;
+        }
+      }
+    }
+    throw lastErr;
   }
 
   async function startGestures() {
@@ -176,20 +197,16 @@
 
     isLoading = true;
     updateToggleLabels();
-    showDialogStatus(gt("正在载入本地手势识别模型并请求摄像头权限…", "Loading local hand model & requesting camera..."));
+    showDialogStatus(gt("1/2 正在请求摄像头权限…", "1/2 Requesting camera access..."));
 
+    let step = "camera";
     try {
-      const [stream] = await Promise.all([
-        navigator.mediaDevices.getUserMedia({
-          video: { width: { ideal: 640 }, height: { ideal: 480 }, facingMode: "user" },
-          audio: false,
-        }),
-        ensureLandmarker(),
-      ]);
-
+      const stream = await acquireCameraStream();
       mediaStream = stream;
-      hudVideo.srcObject = stream;
-      await hudVideo.play();
+
+      step = "model";
+      showDialogStatus(gt("2/2 摄像头已连接，正在载入手势模型（首次约需 5-15 秒）…", "2/2 Camera connected, loading hand model (5-15s first time)..."));
+      await ensureLandmarker();
 
       isActive = true;
       isLoading = false;
@@ -199,6 +216,11 @@
 
       hudEl.hidden = false;
       cursorEl.hidden = false;
+      hudVideo.srcObject = stream;
+      try {
+        await hudVideo.play();
+      } catch {}
+
       setStatusText("已就绪 · 请举起一只手", "Ready - raise one hand");
       updateToggleLabels();
       if (window.PIPIX_APP) {
@@ -208,15 +230,46 @@
       lastVideoTime = -1;
       detectLoop();
     } catch (err) {
+      console.error("[pipix gesture]", step, err);
       isLoading = false;
       stopGestures();
-      const denied = err && (err.name === "NotAllowedError" || err.name === "PermissionDeniedError");
-      showDialogStatus(
-        denied
-          ? gt("未获得摄像头权限。你可以在浏览器地址栏允许摄像头后重试。", "Camera permission denied. Allow camera access in your browser bar to retry.")
-          : gt("无法启动摄像头或模型，请检查设备摄像头是否可用。", "Could not start camera or hand model. Check webcam availability."),
-        true
-      );
+      const name = (err && err.name) || "Error";
+      const msg = (err && err.message) || String(err || "");
+      const detail = `${name}${msg ? `: ${msg}` : ""}`;
+
+      if (name === "NotAllowedError" || name === "PermissionDeniedError") {
+        showDialogStatus(
+          gt(
+            `摄像头权限被拒绝（${detail}）。请检查浏览器地址栏摄像头图标，及 Mac 系统设置 → 隐私与安全性 → 摄像头 中是否允许 Chrome。`,
+            `Camera permission denied (${detail}). Check browser and macOS Camera privacy settings.`
+          ),
+          true
+        );
+      } else if (name === "NotFoundError" || name === "DevicesNotFoundError") {
+        showDialogStatus(
+          gt(
+            `浏览器暂未检测到摄像头（${detail}）。如刚开启 Iriun 扩展，请按 Command+Q 完全退出并重启 Chrome 后重试。`,
+            `No camera detected by browser (${detail}). If you just enabled Iriun Extension, fully quit (Cmd+Q) and reopen Chrome.`
+          ),
+          true
+        );
+      } else if (name === "NotReadableError" || name === "TrackStartError") {
+        showDialogStatus(
+          gt(
+            `摄像头正被其他软件占用（${detail}）。请先关闭 Photo Booth / 会议软件后重试。`,
+            `Camera is busy in another app (${detail}). Close Photo Booth or other video apps and retry.`
+          ),
+          true
+        );
+      } else {
+        showDialogStatus(
+          gt(
+            `启动${step === "camera" ? "摄像头" : "手势模型"}失败（${detail}）。`,
+            `Failed to start ${step} (${detail}).`
+          ),
+          true
+        );
+      }
       updateToggleLabels();
     }
   }
