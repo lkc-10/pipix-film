@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>pipix_xl - 北京胶片与宝丽来摄影作品集</title>
+  <meta name="description" content="pipix_xl 北京胶片与宝丽来摄影作品集，按北京行政区与胶卷型号探索样片，支持作品上传与约拍咨询。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Boot loader: hidden immediately in ?screenshot=1 -->
+  <div id="stage-loader" aria-hidden="true">
+    <div class="loader-mark">pipix_xl</div>
+    <div class="loader-bar"><span class="loader-fill"></span></div>
+  </div>
+
+  <!-- Minimal bar-free corner header: hidden + inert at p = 0 -->
+  <header id="corner-header" class="corner-header is-hidden" data-theme="light" inert>
+    <button type="button" id="brand-top-btn" class="corner-brand" aria-label="Back to top">
+      pipix_xl
+    </button>
+    <div class="corner-actions">
+      <button type="button" id="lang-toggle-btn" class="btn-corner btn-corner-ghost" aria-label="Switch language">
+        EN
+      </button>
+      <button type="button" id="open-archive-btn" class="btn-corner btn-corner-outline" data-i18n="navArchive">
+        作品库
+      </button>
+      <button type="button" id="open-booking-btn" class="btn-corner btn-corner-solid" data-i18n="navBooking">
+        约拍
+      </button>
+    </div>
+  </header>
+
+  <!-- Fixed 4K 2.5D Parallax Stage -->
+  <main id="stage" aria-label="2.5D Film Photography Showcase">
+    <div id="stage-frame" class="stage-frame">
+      <!-- Scene 0: Opening Cover (Golden Sunset Ridge) -->
+      <section class="scene" id="scene-0" data-scene="0">
+        <img class="layer layer-scene" id="s1-scene" src="assets/layers/s1-scene-3840.webp" alt="Golden hour sunset ridge over valley on 35mm Kodak film" fetchpriority="high" />
+        <!-- Monumental Cover Title Z-Sandwiched between z-scene (1) and z-mid (3) + z-near (4) -->
+        <div class="cover-title-layer" id="cover-title-layer">
+          <h1 class="cover-wordmark" id="cover-wordmark">pipix_xl</h1>
+        </div>
+        <img class="layer layer-mid" id="s1-mid" src="assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+        <img class="layer layer-near" id="s1-near" src="assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+      </section>
+
+      <!-- Scene 1: Lakeside Promenade (35mm Light & Air) -->
+      <section class="scene" id="scene-1" data-scene="1">
+        <img class="layer layer-scene" id="s2-scene" src="assets/layers/s2-scene-3840.webp" alt="Sunlit waterfront promenade on Kodak 200 film" />
+        <img class="layer layer-mid" id="s2-mid" src="assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true" />
+        <img class="layer layer-near" id="s2-near" src="assets/layers/s2-near-3840.webp" alt="" aria-hidden="true" />
+      </section>
+
+      <!-- Scene 2: Harbor Skyline & Tower (Beijing Seasons on Film) -->
+      <section class="scene" id="scene-2" data-scene="2">
+        <img class="layer layer-scene" id="s3-scene" src="assets/layers/s3-scene-3840.webp" alt="Blue waterfront skyline and tower on 35mm film" />
+        <img class="layer layer-mid" id="s3-mid" src="assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true" />
+        <img class="layer layer-near" id="s3-near" src="assets/layers/s3-near-3840.webp" alt="" aria-hidden="true" />
+      </section>
+
+      <!-- Scene 3: Golden Vaulted Interior (120 Medium Format & Polaroid) -->
+      <section class="scene" id="scene-3" data-scene="3">
+        <img class="layer layer-scene" id="s4-scene" src="assets/layers/s4-scene-3840.webp" alt="Warm golden interior stone arches and stained glass" />
+        <img class="layer layer-mid" id="s4-mid" src="assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true" />
+        <img class="layer layer-near" id="s4-near" src="assets/layers/s4-near-3840.webp" alt="" aria-hidden="true" />
+      </section>
+
+      <!-- Scene 4: Valley & Yellow Balloon (Beijing District & Film Archive) -->
+      <section class="scene" id="scene-4" data-scene="4">
+        <img class="layer layer-scene" id="s5-scene" src="assets/layers/s5-scene-3840.webp" alt="Wide misty valley with yellow balloon on Kodak 200 film" />
+        <img class="layer layer-mid" id="s5-mid" src="assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true" />
+        <img class="layer layer-near" id="s5-near" src="assets/layers/s5-near-3840.webp" alt="" aria-hidden="true" />
+      </section>
+
+      <!-- Scene 5: Finale (Amber Night Hillside - Booking & Contact) -->
+      <section class="scene" id="scene-5" data-scene="5">
+        <img class="layer layer-scene" id="s6-scene" src="assets/layers/s6-scene-3840.webp" alt="Amber lights across hillside under deep night sky on 35mm film" />
+        <img class="layer layer-mid" id="s6-mid" src="assets/layers/s6-mid-3840.webp" alt="" aria-hidden="true" />
+        <img class="layer layer-near" id="s6-near" src="assets/layers/s6-near-3840.webp" alt="" aria-hidden="true" />
+      </section>
+
+      <!-- Physical One-Way Transition Wipes (opaque center spines verified via inspect-alpha) -->
+      <img class="layer wipe-layer" id="wipe-pier" src="assets/layers/wipe-pier-3840.webp" alt="" aria-hidden="true" />
+      <img class="layer wipe-layer" id="wipe-ledge" src="assets/layers/wipe-ledge-3840.webp" alt="" aria-hidden="true" />
+    </div>
+
+    <!-- Viewport-anchored Editorial Copy Beats -->
+    <div class="copy-layer" id="copy-layer">
+      <!-- Beat 0 subtle subtitle tucked in calm upper-center sky -->
+      <div class="beat-copy beat-cover-sub" id="beat-0" data-beat="0">
+        <p class="cover-subline" data-i18n="coverSub">北京 135 / 120 胶片与宝丽来摄影</p>
+      </div>
+
+      <!-- Beat 1: Left-aligned in upper-left calm sky -->
+      <article class="beat-copy beat-left beat-ink-slate" id="beat-1" data-beat="1">
+        <h2 class="beat-headline" data-beat-field="1.headline">三十六张底片，留住北京的风与光</h2>
+        <p class="beat-body" data-beat-field="1.body">从海淀的湖岸到西城的红墙，135 胶片用真实颗粒和空气感，把散步时的午后留成耐看的底片。</p>
+      </article>
+
+      <!-- Beat 2: Centered-top in wide azure sky -->
+      <article class="beat-copy beat-center-top beat-ink-navy" id="beat-2" data-beat="2">
+        <h2 class="beat-headline" data-beat-field="2.headline">用真实光影，为每个季节定格</h2>
+        <p class="beat-body" data-beat-field="2.body">不摆僵硬姿势，在边走边拍的节奏里捕捉自然神态。每卷底片全送，附带高分辨率 SP3000 扫描。</p>
+      </article>
+
+      <!-- Beat 3: Left-third with feathered radial dark veil for warm interior -->
+      <article class="beat-copy beat-left-mid beat-ink-ivory has-radial-veil" id="beat-3" data-beat="3">
+        <h2 class="beat-headline" data-beat-field="3.headline">120 胶片与宝丽来，看得见的相纸肌理</h2>
+        <p class="beat-body" data-beat-field="3.body">偏爱更细腻的层次，可选 120 中画幅胶片；想要当下即得的仪式感，现场拍下白色或特别边框宝丽来。</p>
+      </article>
+
+      <!-- Beat 4: Right-aligned in pale dawn sky with Archive CTA -->
+      <article class="beat-copy beat-right-top beat-ink-charcoal" id="beat-4" data-beat="4">
+        <h2 class="beat-headline" data-beat-field="4.headline">按北京行政区与胶卷，翻阅全部样片</h2>
+        <p class="beat-body" data-beat-field="4.body">按北京各区公园地标或胶卷型号筛选样片，也支持随时上传新片并导入 Google Maps 收藏点位。</p>
+        <div class="beat-actions">
+          <button type="button" class="btn-stage btn-stage-dark" data-action="open-archive" data-beat-field="4.cta">打开作品库</button>
+        </div>
+      </article>
+
+      <!-- Beat 5: Finale in deep midnight upper sky -->
+      <article class="beat-copy beat-finale beat-ink-ivory" id="beat-5" data-beat="5">
+        <h2 class="beat-headline" data-beat-field="5.headline">预约你的下一卷胶片</h2>
+        <p class="beat-body" data-beat-field="5.body">坐标北京朝阳 · 专注 135/120 胶片与宝丽来约拍。欢迎来信或前往小红书主页聊聊你想拍的季节与地点。</p>
+        <div class="beat-actions finale-actions">
+          <button type="button" class="btn-stage btn-stage-light" data-action="open-archive" data-beat-field="5.ctaArchive">浏览作品库</button>
+          <button type="button" class="btn-stage btn-stage-outline-light" data-action="open-booking" data-beat-field="5.ctaBooking">约拍与价目</button>
+          <a class="btn-stage btn-stage-ghost-light" id="finale-rednote-link" href="https://www.xiaohongshu.com/user/profile/66f3bcea000000001d031bcb?xsec_token=ABQm5cVirXTXBeOv5yt91BbIOvToyXkeFZfTqZ2EYpBl8%3D&xsec_source=pc_search" target="_blank" rel="noopener noreferrer" data-beat-field="5.ctaRednote">小红书主页</a>
+          <button type="button" class="btn-stage btn-stage-ghost-light" data-action="copy-email" data-beat-field="5.ctaEmail">lkc_10@126.com</button>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <!-- Scroll spacer driving normalized progress p in [0, 1] -->
+  <div id="scroll-track" aria-hidden="true"></div>
+
+  <!-- Archive, Filters, Upload & Google Maps KML Import Dialog -->
+  <dialog id="archive-dialog" class="sheet-dialog archive-dialog" aria-labelledby="archive-dialog-title">
+    <div class="sheet-shell">
+      <div class="sheet-header">
+        <div>
+          <h2 id="archive-dialog-title" class="sheet-title" data-i18n="archiveTitle">北京摄影作品库</h2>
+          <p class="sheet-subtitle" data-i18n="archiveSub">当前内置胶片风景样片用于效果演示，可随时上传并替换为真实客片</p>
+        </div>
+        <div class="sheet-header-right">
+          <button type="button" class="btn-pill btn-pill-subtle" id="dialog-lang-btn">EN</button>
+          <button type="button" class="btn-close" data-close="archive-dialog" aria-label="Close">×</button>
+        </div>
+      </div>
+
+      <nav class="sheet-tabs" role="tablist">
+        <button type="button" class="sheet-tab is-active" data-tab="browse" role="tab" aria-selected="true" data-i18n="tabBrowse">筛选浏览</button>
+        <button type="button" class="sheet-tab" data-tab="upload" role="tab" aria-selected="false" data-i18n="tabUpload">上传作品</button>
+        <button type="button" class="sheet-tab" data-tab="maps" role="tab" aria-selected="false" data-i18n="tabMaps">Google Maps 导入</button>
+        <button type="button" class="sheet-tab" data-tab="sync" role="tab" aria-selected="false" data-i18n="tabSync">数据同步</button>
+      </nav>
+
+      <!-- Tab 1: Browse & Multi-Filter -->
+      <section class="sheet-panel is-active" id="panel-browse">
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterDistrict">北京行政区</span>
+            <div class="chip-row" id="district-chips"></div>
+          </div>
+          <div class="filter-group" id="spot-filter-group" hidden>
+            <span class="filter-label" data-i18n="filterSpot">拍摄景点</span>
+            <div class="chip-row" id="spot-chips"></div>
+          </div>
+          <div class="filter-group">
+            <span class="filter-label" data-i18n="filterFilm">胶卷与介质</span>
+            <div class="chip-row" id="film-chips"></div>
+          </div>
+        </div>
+
+        <div class="gallery-meta-row">
+          <span id="gallery-count" class="gallery-count">16 幅作品</span>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+        <p id="gallery-empty" class="gallery-empty" hidden data-i18n="emptyState">当前筛选条件下暂无作品，试试切换行政区或直接上传新作品。</p>
+      </section>
+
+      <!-- Tab 2: Upload New Work -->
+      <section class="sheet-panel" id="panel-upload" hidden>
+        <form id="upload-form" class="upload-form">
+          <div class="upload-dropzone" id="upload-dropzone">
+            <input type="file" id="upload-file-input" accept="image/*" hidden />
+            <div class="dropzone-prompt" id="dropzone-prompt">
+              <strong data-i18n="uploadPhotoLabel">选择或拖入作品照片</strong>
+              <span data-i18n="uploadPhotoHint">支持 JPG / PNG / WebP，自动优化保存至浏览器本地存储</span>
+            </div>
+            <img id="upload-preview" class="upload-preview" alt="Preview" hidden />
+          </div>
+
+          <div class="form-grid">
+            <label class="field">
+              <span data-i18n="uploadDistrict">北京行政区</span>
+              <select id="up-district" required></select>
+            </label>
+            <label class="field">
+              <span data-i18n="uploadSpotZh">景点名称（中文）</span>
+              <input type="text" id="up-spot-zh" list="spot-suggestions" placeholder="如：圆明园、北海公园" required />
+              <datalist id="spot-suggestions"></datalist>
+            </label>
+            <label class="field">
+              <span data-i18n="uploadSpotEn">景点名称（英文，可选）</span>
+              <input type="text" id="up-spot-en" placeholder="e.g. Yuanmingyuan" />
+            </label>
+            <label class="field">
+              <span data-i18n="uploadFilm">胶卷型号 / 介质</span>
+              <select id="up-film" required></select>
+            </label>
+            <label class="field">
+              <span data-i18n="uploadFilmCustom">自定义胶卷名（可选）</span>
+              <input type="text" id="up-film-custom" placeholder="e.g. CineStill 800T / Kodak ProImage 100" />
+            </label>
+            <label class="field">
+              <span data-i18n="uploadCamera">相机型号</span>
+              <input type="text" id="up-camera" placeholder="e.g. Contax G2 / Mamiya 7II / Polaroid I-2" required />
+            </label>
+            <label class="field">
+              <span data-i18n="uploadDate">拍摄日期</span>
+              <input type="date" id="up-date" required />
+            </label>
+            <label class="field">
+              <span data-i18n="uploadTitleZh">作品标题（中文）</span>
+              <input type="text" id="up-title-zh" placeholder="输入中文标题" required />
+            </label>
+            <label class="field">
+              <span data-i18n="uploadTitleEn">作品标题（英文，可选）</span>
+              <input type="text" id="up-title-en" placeholder="Optional English title" />
+            </label>
+            <label class="field field-wide">
+              <span data-i18n="uploadNoteZh">拍摄配文 / 故事（中文）</span>
+              <textarea id="up-note-zh" rows="2" placeholder="记录当时的光线、胶卷表现或拍摄故事"></textarea>
+            </label>
+            <label class="field field-wide">
+              <span data-i18n="uploadNoteEn">拍摄配文 / 故事（英文，可选）</span>
+              <textarea id="up-note-en" rows="2" placeholder="Optional English caption"></textarea>
+            </label>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn-solid-ink" data-i18n="uploadSubmit">保存到作品库</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Tab 3: Google Maps KML / CSV Spot Import -->
+      <section class="sheet-panel" id="panel-maps" hidden>
+        <div class="utility-card">
+          <h3 data-i18n="mapsHeading">导入 Google Maps 收藏地点分组</h3>
+          <p data-i18n="mapsDesc">将你在 Google My Maps 导出的 .kml 文件或 Google Takeout 导出的 .csv 清单拖入下方，系统会自动解析地点坐标并匹配到北京行政区，直接加入筛选标签与上传下拉列表。</p>
+          <div class="utility-actions">
+            <input type="file" id="maps-file-input" accept=".kml,.csv,.xml" hidden />
+            <button type="button" class="btn-solid-ink" id="maps-pick-btn" data-i18n="mapsPick">选择 KML / CSV 文件</button>
+            <button type="button" class="btn-outline-ink" id="maps-sample-btn" data-i18n="mapsSample">载入一组北京公园示例点位</button>
+          </div>
+        </div>
+        <div class="imported-spots-box">
+          <h4 data-i18n="mapsImportedList">已导入的自定义点位</h4>
+          <ul id="imported-spots-list" class="imported-spots-list"></ul>
+          <p id="imported-spots-empty" class="muted-note" data-i18n="mapsNone">暂未导入自定义 Google Maps 点位</p>
+        </div>
+      </section>
+
+      <!-- Tab 4: Static Deployment Data Sync -->
+      <section class="sheet-panel" id="panel-sync" hidden>
+        <div class="utility-card">
+          <h3 data-i18n="syncHeading">静态部署数据同步（Vercel / GitHub Pages）</h3>
+          <p data-i18n="syncDesc">本站为纯前端静态架构，你上传的作品和导入的点位保存在当前浏览器 IndexedDB 中。准备更新线上站点时，可导出 JSON 备份文件，或在其他设备上重新导入。</p>
+          <div class="utility-actions">
+            <button type="button" class="btn-solid-ink" id="sync-export-btn" data-i18n="syncExport">导出作品库 JSON</button>
+            <input type="file" id="sync-import-input" accept=".json" hidden />
+            <button type="button" class="btn-outline-ink" id="sync-import-btn" data-i18n="syncImport">导入作品库 JSON</button>
+            <button type="button" class="btn-danger-outline" id="sync-reset-btn" data-i18n="syncReset">恢复初始样片</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Photo Detail Lightbox Dialog -->
+  <dialog id="lightbox-dialog" class="sheet-dialog lightbox-dialog" aria-labelledby="lb-title">
+    <div class="lightbox-shell">
+      <button type="button" class="btn-close lightbox-close" data-close="lightbox-dialog" aria-label="Close">×</button>
+      <div class="lightbox-media">
+        <img id="lb-img" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div class="lb-tags" id="lb-tags"></div>
+        <h3 id="lb-title" class="lb-title"></h3>
+        <p id="lb-note" class="lb-note"></p>
+        <dl class="lb-specs" id="lb-specs"></dl>
+        <div class="lb-actions">
+          <a id="lb-map-link" class="btn-outline-ink" target="_blank" rel="noopener noreferrer" hidden data-i18n="openMapPin">在 Google Maps 查看</a>
+          <button type="button" id="lb-delete-btn" class="btn-danger-outline" hidden data-i18n="deleteWork">删除此上传作品</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Booking & Rate Guide Dialog (135/120 Film & Polaroid) -->
+  <dialog id="booking-dialog" class="sheet-dialog booking-dialog" aria-labelledby="booking-dialog-title">
+    <div class="sheet-shell booking-shell">
+      <div class="sheet-header">
+        <div>
+          <h2 id="booking-dialog-title" class="sheet-title" data-i18n="bookingTitle">约拍与价目参考</h2>
+          <p class="sheet-subtitle" data-i18n="bookingNote">以下为初稿展示版本，具体档期、指定胶卷与外景路线欢迎在小红书或邮件中沟通微调。</p>
+        </div>
+        <button type="button" class="btn-close" data-close="booking-dialog" aria-label="Close">×</button>
+      </div>
+
+      <div id="booking-packages" class="booking-grid"></div>
+
+      <div class="booking-contact-bar">
+        <div>
+          <h3 class="contact-heading" data-i18n="bookingContactHeading">联系与预约</h3>
+          <p class="contact-meta" id="booking-meta">pipix_xl · 北京朝阳 · lkc_10@126.com</p>
+        </div>
+        <div class="contact-buttons">
+          <a class="btn-solid-ink" href="https://www.xiaohongshu.com/user/profile/66f3bcea000000001d031bcb?xsec_token=ABQm5cVirXTXBeOv5yt91BbIOvToyXkeFZfTqZ2EYpBl8%3D&xsec_source=pc_search" target="_blank" rel="noopener noreferrer" data-i18n="openRednote">前往小红书 @pipix_xl</a>
+          <button type="button" class="btn-outline-ink" data-action="copy-email" data-i18n="copyEmail">复制邮箱</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast feedback -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
