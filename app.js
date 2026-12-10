@@ -43,6 +43,8 @@
   const brandTopBtn = document.getElementById("brand-top-btn");
   const langToggleBtn = document.getElementById("lang-toggle-btn");
   const dialogLangBtn = document.getElementById("dialog-lang-btn");
+  const mobileCoverDock = document.getElementById("mobile-cover-dock");
+  const mobileDockLang = document.getElementById("mobile-dock-lang");
   const openArchiveBtn = document.getElementById("open-archive-btn");
   const openBookingBtn = document.getElementById("open-booking-btn");
   const scrollTrack = document.getElementById("scroll-track");
@@ -286,10 +288,14 @@
       cornerHeader.classList.add("is-hidden");
       cornerHeader.setAttribute("inert", "");
     }
+    if (mobileCoverDock) {
+      mobileCoverDock.classList.toggle("is-hidden", p >= 0.035);
+    }
     const isDarkTheme = (p >= 0.575 && p < 0.775) || p >= 0.918;
     cornerHeader.dataset.theme = isDarkTheme ? "dark" : "light";
 
     // 3. Copy Beat Visibility & Smooth Reversible Fades
+    const isMobileViewport = window.innerWidth <= 760;
     for (let i = 0; i < BEATS.length; i++) {
       const b = BEATS[i];
       const el = beatEls[i];
@@ -314,7 +320,7 @@
       if (op > 0.02) {
         el.classList.add("is-visible");
         el.classList.toggle("is-interactive", op > 0.45);
-        if (i === 0 || i === 2) {
+        if (i === 0 || (i === 2 && !isMobileViewport)) {
           el.style.transform = `translate3d(-50%, ${dy.toFixed(1)}px, 0)`;
         } else {
           el.style.transform = `translate3d(0, ${dy.toFixed(1)}px, 0)`;
@@ -510,6 +516,7 @@
     document.title = t("pageTitle");
     langToggleBtn.textContent = t("langToggle");
     dialogLangBtn.textContent = t("langToggle");
+    if (mobileDockLang) mobileDockLang.textContent = t("langToggle");
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const k = el.getAttribute("data-i18n");
@@ -919,8 +926,30 @@
 
   langToggleBtn.addEventListener("click", toggleLanguage);
   dialogLangBtn.addEventListener("click", toggleLanguage);
+  if (mobileDockLang) mobileDockLang.addEventListener("click", toggleLanguage);
   openArchiveBtn.addEventListener("click", () => openArchiveDialog("browse"));
   openBookingBtn.addEventListener("click", () => document.getElementById("booking-dialog").showModal());
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return Promise.resolve(fallbackCopy(text));
+  }
+
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+    } catch {}
+    document.body.removeChild(ta);
+  }
 
   document.addEventListener("click", (e) => {
     const closeTarget = e.target.closest("[data-close]");
@@ -935,7 +964,7 @@
       if (act === "open-archive") openArchiveDialog("browse");
       else if (act === "open-booking") document.getElementById("booking-dialog").showModal();
       else if (act === "copy-email") {
-        navigator.clipboard?.writeText(DATA.profile.email).catch(() => {});
+        copyToClipboard(DATA.profile.email);
         showToast(t("copiedEmail"));
       }
       return;

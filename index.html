@@ -2,12 +2,13 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f0e0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="format-detection" content="telephone=no" />
   <title>pipix_xl - 北京胶片与宝丽来摄影作品集</title>
   <meta name="description" content="pipix_xl 北京胶片与宝丽来摄影作品集，按北京行政区与胶卷型号探索样片，支持作品上传与约拍咨询。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600&family=Noto+Serif+SC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -35,58 +36,118 @@
     </div>
   </header>
 
-  <!-- Fixed 4K 2.5D Parallax Stage -->
+  <!-- Fixed 4K / Mobile-H5 2.5D Parallax Stage -->
   <main id="stage" aria-label="2.5D Film Photography Showcase">
     <div id="stage-frame" class="stage-frame">
       <!-- Scene 0: Opening Cover (Golden Sunset Ridge) -->
       <section class="scene" id="scene-0" data-scene="0">
-        <img class="layer layer-scene" id="s1-scene" src="assets/layers/s1-scene-3840.webp" alt="Golden hour sunset ridge over valley on 35mm Kodak film" fetchpriority="high" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s1-scene-1600.webp" />
+          <img class="layer layer-scene" id="s1-scene" src="assets/layers/s1-scene-3840.webp" alt="Golden hour sunset ridge over valley on 35mm Kodak film" fetchpriority="high" />
+        </picture>
         <!-- Monumental Cover Title Z-Sandwiched between z-scene (1) and z-mid (3) + z-near (4) -->
         <div class="cover-title-layer" id="cover-title-layer">
           <h1 class="cover-wordmark" id="cover-wordmark">pipix_xl</h1>
         </div>
-        <img class="layer layer-mid" id="s1-mid" src="assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
-        <img class="layer layer-near" id="s1-near" src="assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s1-mid-1600.webp" />
+          <img class="layer layer-mid" id="s1-mid" src="assets/layers/s1-mid-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s1-near-1600.webp" />
+          <img class="layer layer-near" id="s1-near" src="assets/layers/s1-near-3840.webp" alt="" aria-hidden="true" fetchpriority="high" />
+        </picture>
       </section>
 
       <!-- Scene 1: Lakeside Promenade (35mm Light & Air) -->
       <section class="scene" id="scene-1" data-scene="1">
-        <img class="layer layer-scene" id="s2-scene" src="assets/layers/s2-scene-3840.webp" alt="Sunlit waterfront promenade on Kodak 200 film" />
-        <img class="layer layer-mid" id="s2-mid" src="assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true" />
-        <img class="layer layer-near" id="s2-near" src="assets/layers/s2-near-3840.webp" alt="" aria-hidden="true" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s2-scene-1600.webp" />
+          <img class="layer layer-scene" id="s2-scene" src="assets/layers/s2-scene-3840.webp" alt="Sunlit waterfront promenade on Kodak 200 film" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s2-mid-1600.webp" />
+          <img class="layer layer-mid" id="s2-mid" src="assets/layers/s2-mid-3840.webp" alt="" aria-hidden="true" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s2-near-1600.webp" />
+          <img class="layer layer-near" id="s2-near" src="assets/layers/s2-near-3840.webp" alt="" aria-hidden="true" />
+        </picture>
       </section>
 
       <!-- Scene 2: Harbor Skyline & Tower (Beijing Seasons on Film) -->
       <section class="scene" id="scene-2" data-scene="2">
-        <img class="layer layer-scene" id="s3-scene" src="assets/layers/s3-scene-3840.webp" alt="Blue waterfront skyline and tower on 35mm film" />
-        <img class="layer layer-mid" id="s3-mid" src="assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true" />
-        <img class="layer layer-near" id="s3-near" src="assets/layers/s3-near-3840.webp" alt="" aria-hidden="true" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s3-scene-1600.webp" />
+          <img class="layer layer-scene" id="s3-scene" src="assets/layers/s3-scene-3840.webp" alt="Blue waterfront skyline and tower on 35mm film" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s3-mid-1600.webp" />
+          <img class="layer layer-mid" id="s3-mid" src="assets/layers/s3-mid-3840.webp" alt="" aria-hidden="true" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s3-near-1600.webp" />
+          <img class="layer layer-near" id="s3-near" src="assets/layers/s3-near-3840.webp" alt="" aria-hidden="true" />
+        </picture>
       </section>
 
       <!-- Scene 3: Golden Vaulted Interior (120 Medium Format & Polaroid) -->
       <section class="scene" id="scene-3" data-scene="3">
-        <img class="layer layer-scene" id="s4-scene" src="assets/layers/s4-scene-3840.webp" alt="Warm golden interior stone arches and stained glass" />
-        <img class="layer layer-mid" id="s4-mid" src="assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true" />
-        <img class="layer layer-near" id="s4-near" src="assets/layers/s4-near-3840.webp" alt="" aria-hidden="true" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s4-scene-1600.webp" />
+          <img class="layer layer-scene" id="s4-scene" src="assets/layers/s4-scene-3840.webp" alt="Warm golden interior stone arches and stained glass" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s4-mid-1600.webp" />
+          <img class="layer layer-mid" id="s4-mid" src="assets/layers/s4-mid-3840.webp" alt="" aria-hidden="true" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s4-near-1600.webp" />
+          <img class="layer layer-near" id="s4-near" src="assets/layers/s4-near-3840.webp" alt="" aria-hidden="true" />
+        </picture>
       </section>
 
       <!-- Scene 4: Valley & Yellow Balloon (Beijing District & Film Archive) -->
       <section class="scene" id="scene-4" data-scene="4">
-        <img class="layer layer-scene" id="s5-scene" src="assets/layers/s5-scene-3840.webp" alt="Wide misty valley with yellow balloon on Kodak 200 film" />
-        <img class="layer layer-mid" id="s5-mid" src="assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true" />
-        <img class="layer layer-near" id="s5-near" src="assets/layers/s5-near-3840.webp" alt="" aria-hidden="true" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s5-scene-1600.webp" />
+          <img class="layer layer-scene" id="s5-scene" src="assets/layers/s5-scene-3840.webp" alt="Wide misty valley with yellow balloon on Kodak 200 film" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s5-mid-1600.webp" />
+          <img class="layer layer-mid" id="s5-mid" src="assets/layers/s5-mid-3840.webp" alt="" aria-hidden="true" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s5-near-1600.webp" />
+          <img class="layer layer-near" id="s5-near" src="assets/layers/s5-near-3840.webp" alt="" aria-hidden="true" />
+        </picture>
       </section>
 
       <!-- Scene 5: Finale (Amber Night Hillside - Booking & Contact) -->
       <section class="scene" id="scene-5" data-scene="5">
-        <img class="layer layer-scene" id="s6-scene" src="assets/layers/s6-scene-3840.webp" alt="Amber lights across hillside under deep night sky on 35mm film" />
-        <img class="layer layer-mid" id="s6-mid" src="assets/layers/s6-mid-3840.webp" alt="" aria-hidden="true" />
-        <img class="layer layer-near" id="s6-near" src="assets/layers/s6-near-3840.webp" alt="" aria-hidden="true" />
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s6-scene-1600.webp" />
+          <img class="layer layer-scene" id="s6-scene" src="assets/layers/s6-scene-3840.webp" alt="Amber lights across hillside under deep night sky on 35mm film" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s6-mid-1600.webp" />
+          <img class="layer layer-mid" id="s6-mid" src="assets/layers/s6-mid-3840.webp" alt="" aria-hidden="true" />
+        </picture>
+        <picture class="layer-picture">
+          <source media="(max-width: 768px)" srcset="assets/layers/mobile/s6-near-1600.webp" />
+          <img class="layer layer-near" id="s6-near" src="assets/layers/s6-near-3840.webp" alt="" aria-hidden="true" />
+        </picture>
       </section>
 
       <!-- Physical One-Way Transition Wipes (opaque center spines verified via inspect-alpha) -->
-      <img class="layer wipe-layer" id="wipe-pier" src="assets/layers/wipe-pier-3840.webp" alt="" aria-hidden="true" />
-      <img class="layer wipe-layer" id="wipe-ledge" src="assets/layers/wipe-ledge-3840.webp" alt="" aria-hidden="true" />
+      <picture class="layer-picture">
+        <source media="(max-width: 768px)" srcset="assets/layers/mobile/wipe-pier-1600.webp" />
+        <img class="layer wipe-layer" id="wipe-pier" src="assets/layers/wipe-pier-3840.webp" alt="" aria-hidden="true" />
+      </picture>
+      <picture class="layer-picture">
+        <source media="(max-width: 768px)" srcset="assets/layers/mobile/wipe-ledge-1600.webp" />
+        <img class="layer wipe-layer" id="wipe-ledge" src="assets/layers/wipe-ledge-3840.webp" alt="" aria-hidden="true" />
+      </picture>
     </div>
 
     <!-- Viewport-anchored Editorial Copy Beats -->
@@ -94,6 +155,13 @@
       <!-- Beat 0 subtle subtitle tucked in calm upper-center sky -->
       <div class="beat-copy beat-cover-sub" id="beat-0" data-beat="0">
         <p class="cover-subline" data-i18n="coverSub">北京 135 / 120 胶片与宝丽来摄影</p>
+      </div>
+
+      <!-- Mobile-only H5 instant access bar at bottom of opening cover (hidden on desktop) -->
+      <div class="mobile-cover-dock" id="mobile-cover-dock">
+        <button type="button" class="btn-dock btn-dock-solid" data-action="open-archive" data-i18n="navArchive">作品库</button>
+        <button type="button" class="btn-dock btn-dock-outline" data-action="open-booking" data-i18n="navBooking">约拍</button>
+        <button type="button" class="btn-dock btn-dock-ghost" id="mobile-dock-lang">EN</button>
       </div>
 
       <!-- Beat 1: Left-aligned in upper-left calm sky -->
