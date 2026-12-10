@@ -471,6 +471,8 @@
   let activeFilm = "all";
   let pendingUploadDataUrl = null;
   let currentLightboxWork = null;
+  let currentFilteredWorks = [];
+  const langChangeListeners = [];
 
   function t(key) {
     return (DATA.i18n[lang] && DATA.i18n[lang][key]) || DATA.i18n.zh[key] || "";
@@ -535,6 +537,7 @@
     renderFormOptions();
     renderArchive();
     renderImportedSpots();
+    langChangeListeners.forEach((fn) => fn(lang));
   }
 
   function toggleLanguage() {
@@ -637,6 +640,7 @@
       if (activeFilm !== "all" && w.filmId !== activeFilm) return false;
       return true;
     });
+    currentFilteredWorks = filtered;
 
     document.getElementById("gallery-count").textContent = `${filtered.length} ${t("countUnit")}`;
     const grid = document.getElementById("gallery-grid");
@@ -1282,6 +1286,76 @@
       });
     }, 150);
   }
+
+  // ---------- Public Bridge API for PC Gesture Module ----------
+  function getCurrentBeatIndex() {
+    let best = 0;
+    let bestDist = Infinity;
+    for (const b of BEATS) {
+      const d = Math.abs(currentP - b.rest);
+      if (d < bestDist) {
+        bestDist = d;
+        best = b.idx;
+      }
+    }
+    return best;
+  }
+
+  function goToBeat(idx) {
+    const targetIdx = clamp(idx, 0, BEATS.length - 1);
+    const maxScroll = Math.max(1, scrollTrack.offsetHeight - window.innerHeight);
+    const targetY = Math.round(BEATS[targetIdx].rest * maxScroll);
+    window.scrollTo({ top: targetY, behavior: REDUCED_MOTION ? "auto" : "smooth" });
+  }
+
+  function stepBeat(delta) {
+    goToBeat(getCurrentBeatIndex() + delta);
+  }
+
+  function isLightboxOpen() {
+    const lb = document.getElementById("lightbox-dialog");
+    return !!(lb && lb.open);
+  }
+
+  function stepLightbox(delta) {
+    if (!isLightboxOpen() || !currentLightboxWork) return;
+    const list = currentFilteredWorks.length ? currentFilteredWorks : getAllWorks();
+    const pos = list.findIndex((w) => w.id === currentLightboxWork.id);
+    if (pos < 0 || list.length <= 1) return;
+    const nextIdx = (pos + delta + list.length) % list.length;
+    openLightbox(list[nextIdx].id);
+  }
+
+  function closeTopDialog() {
+    const order = ["lightbox-dialog", "gesture-dialog", "booking-dialog", "archive-dialog"];
+    for (const id of order) {
+      const d = document.getElementById(id);
+      if (d && d.open) {
+        d.close();
+        return true;
+      }
+    }
+    return false;
+  }
+
+  window.PIPIX_APP = {
+    getLang: () => lang,
+    onLangChange: (fn) => langChangeListeners.push(fn),
+    getCurrentBeatIndex,
+    goToBeat,
+    stepBeat,
+    setGesturePointer: (nx, ny) => {
+      if (REDUCED_MOTION || IS_SCREENSHOT) return;
+      pointerX = clamp(nx, -1, 1);
+      pointerY = clamp(ny, -1, 1);
+      requestRender();
+    },
+    isLightboxOpen,
+    stepLightbox,
+    openArchive: () => openArchiveDialog("browse"),
+    closeTopDialog,
+    showToast,
+  };
 
   init();
 })();
